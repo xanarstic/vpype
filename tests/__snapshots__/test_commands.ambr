@@ -341,6 +341,22 @@
   
   '''
 # ---
+# name: test_command_help_string[interpolate]
+  '''
+  Usage: cli interpolate [OPTIONS]
+  
+    Split paths into segments of at most a given length.
+  
+    Every path in the layer is linearly interpolated so that no segment exceeds
+    ``--step`` (1mm by default).
+  
+  Options:
+    -s, --step LENGTH  Maximum length of interpolated segments.  [default: 1mm]
+    -l, --layer LID    Target layer(s) or 'all'.
+    --help             Show this message and exit.
+  
+  '''
+# ---
 # name: test_command_help_string[layout]
   '''
   Usage: cli layout [OPTIONS] SIZE

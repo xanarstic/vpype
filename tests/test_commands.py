@@ -60,6 +60,7 @@ MINIMAL_COMMANDS = [
     Command("random linesort"),  # make sure there is something sort
     Command("linemerge"),
     Command("linesimplify"),
+    Command("interpolate"),
     Command("multipass"),
     Command("reloop"),
     Command("lmove 1 new", preserves_metadata=False),
@@ -864,3 +865,17 @@ def test_invalid_numeric_values_report_clean_error(runner, cmd, message):
     assert result.exit_code != 0
     assert message in result.output
     assert not isinstance(result.exception, (ZeroDivisionError, ValueError))
+
+
+def test_interpolate_splits_segments(runner):
+    result = runner.invoke(
+        cli,
+        "line 0 0 100 0 interpolate -s 10 stat",
+        catch_exceptions=False,
+    )
+    assert result.exit_code == 0
+    assert "Segment count: 10" in result.output
+
+    bad = runner.invoke(cli, "line 0 0 10 0 interpolate -s 0")
+    assert bad.exit_code != 0
+    assert "step must be greater than zero" in bad.output

@@ -354,6 +354,30 @@ def linesimplify(lines: vp.LineCollection, tolerance):
 
 
 @cli.command(group="Operations")
+@click.option(
+    "-s",
+    "--step",
+    type=LengthType(),
+    default="1mm",
+    show_default=True,
+    help="Maximum length of interpolated segments.",
+)
+@layer_processor
+def interpolate(lines: vp.LineCollection, step: float) -> vp.LineCollection:
+    """Split paths into segments of at most a given length.
+
+    Every path in the layer is linearly interpolated so that no segment exceeds ``--step``
+    (1mm by default).
+    """
+    if step <= 0:
+        raise click.BadParameter("step must be greater than zero")
+
+    return lines.clone(
+        vp.interpolate(line, step) if len(line) >= 2 else line for line in lines
+    )
+
+
+@cli.command(group="Operations")
 @layer_processor
 def lineshuffle(lines: vp.LineCollection) -> vp.LineCollection:
     """Randomizes the line order within layer.
